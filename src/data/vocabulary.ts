@@ -12,7 +12,7 @@ export interface VocabularyList {
 }
 
 /**
- * Replace these entries with this week's words from the teacher.
+ * Replace these entries with this week's words from the teacher (G1 U12 看电影).
  * Keep at least 10 unique entries. If a word is written the same way in both
  * systems, use the same characters for `simplified` and `traditional`.
  */
@@ -71,27 +71,16 @@ export const weeklyList: VocabularyList = {
     // { simplified: "班", traditional: "班", english: "class" },
     // { simplified: "谢", traditional: "謝", english: "thanks" },
     // { simplified: "做", traditional: "做", english: "do / make" },
-    { simplified: "打棒球", traditional: "打棒球", english: "play baseball" },
-    { simplified: "打篮球", traditional: "打篮球", english: "play basketball" },
-    { simplified: "打排球", traditional: "打排球", english: "play volleyball" },
-    { simplified: "打羽毛球", traditional: "打羽毛球", english: "play badminton" },
-    { simplified: "打网球", traditional: "打网球", english: "play tennis" },
-    { simplified: "打橄榄球", traditional: "打橄榄球", english: "play football (rugby)" },
-    { simplified: "打乒乓球", traditional: "打乒乓球", english: "play ping pong" },
-    { simplified: "打高尔夫球", traditional: "打高尔夫球", english: "play golf" },
-    { simplified: "练武术", traditional: "练武术", english: "practice martial arts" },
-    { simplified: "滑雪", traditional: "滑雪", english: "ski" },
-    { simplified: "滑雪板", traditional: "滑雪板", english: "snowboard" },
-    { simplified: "踢足球", traditional: "踢足球", english: "play soccer" },
-    { simplified: "滑冰", traditional: "滑冰", english: "ice skate" },
-    { simplified: "练体操", traditional: "练体操", english: "do gymnastics" },
-    { simplified: "骑自行车", traditional: "骑自行车", english: "ride a bike" },
-    { simplified: "骑滑板车", traditional: "骑滑板车", english: "ride a scooter" },
-    { simplified: "跑步", traditional: "跑步", english: "run" },
-    { simplified: "跳舞", traditional: "跳舞", english: "dance" },
-    { simplified: "打冰球", traditional: "打冰球", english: "play ice hockey" },
-    { simplified: "游泳", traditional: "游泳", english: "swim" },
-    { simplified: "攀岩", traditional: "攀岩", english: "rock climb" },
+    { simplified: "哥", traditional: "哥", english: "older brother" },
+    { simplified: "弟", traditional: "弟", english: "younger brother" },
+    { simplified: "太", traditional: "太", english: "too / very" },
+    { simplified: "两", traditional: "兩", english: "two" },
+    { simplified: "和", traditional: "和", english: "and / with" },
+    { simplified: "进", traditional: "進", english: "to enter" },
+    { simplified: "出", traditional: "出", english: "to go out" },
+    { simplified: "在", traditional: "在", english: "at / in / on" },
+    { simplified: "友", traditional: "友", english: "friend" },
+    { simplified: "起", traditional: "起", english: "to rise" },
   ],
 };
 
