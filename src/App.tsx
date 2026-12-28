@@ -1,6 +1,7 @@
 import { Link, Route, Routes } from "react-router-dom";
 import { ListeningGame } from "./game/ListeningGame";
 import { MathAdventures } from "./math/MathAdventures";
+import { WorkoutOfTheDay } from "./workout/WorkoutOfTheDay";
 
 function BookIcon() {
   return (
@@ -25,6 +26,8 @@ function HeadphonesIcon() {
 
 function MathIcon() { return <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M14 20h12M20 14v12M40 14l16 16M56 14 40 30M39 44h18M39 52h18"/></svg>; }
 
+function WorkoutIcon() { return <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 32h20M16 20v24M22 16v32M42 16v32M48 20v24M10 27v10M54 27v10"/></svg>; }
+
 function HomePage() {
   return (
     <main className="home-shell">
@@ -43,7 +46,7 @@ function HomePage() {
             <p className="eyebrow">Pick an activity</p>
             <h2 id="practice-heading">What are we practicing today?</h2>
           </div>
-          <span className="app-count">2 helpers</span>
+          <span className="app-count">3 helpers</span>
         </div>
 
         <div className="app-grid">
@@ -59,6 +62,17 @@ function HomePage() {
           </Link>
 
           <Link to="/math-adventures" className="app-card math-app-card"><div className="app-card-icon"><MathIcon /></div><div className="app-card-copy"><span className="subject-tag">Math</span><h3>Math Adventures</h3><p>Practice addition, subtraction, money, and clocks with friendly hints along the way.</p><span className="card-action">Start practicing <span aria-hidden="true">→</span></span></div><span className="character-stamp math-stamp" aria-hidden="true">+</span></Link>
+
+          <Link to="/workout" className="app-card workout-app-card">
+            <div className="app-card-icon"><WorkoutIcon /></div>
+            <div className="app-card-copy">
+              <span className="subject-tag">For grown-ups</span>
+              <h3>Workout of the Day</h3>
+              <p>Flip through today’s exercises one card at a time, then finish with desk stretches and recovery tips.</p>
+              <span className="card-action">See today’s workout <span aria-hidden="true">→</span></span>
+            </div>
+            <span className="character-stamp workout-stamp" aria-hidden="true">11</span>
+          </Link>
         </div>
       </section>
 
@@ -73,6 +87,7 @@ export default function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/chinese-listening" element={<ListeningGame />} />
       <Route path="/math-adventures" element={<MathAdventures />} />
+      <Route path="/workout" element={<WorkoutOfTheDay />} />
       <Route path="*" element={<HomePage />} />
     </Routes>
   );

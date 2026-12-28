@@ -34,3 +34,5 @@ Object.defineProperty(window, "speechSynthesis", {
     getVoices: vi.fn(() => []),
   },
 });
+
+Object.defineProperty(window, "scrollTo", { configurable: true, value: vi.fn() });
