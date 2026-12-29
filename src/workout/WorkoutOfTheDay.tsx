@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { gameDayFood, levels, moves, tips, type Move } from "./plan";
 import { addDays, buildSession, dateKey, dayTitle, dayType, isInSeason, officeFor, parseKey, shortLabel, totalMinutes, type Readiness, type WorkoutCard } from "./workoutLogic";
 import { SESSIONS_PER_LEVEL, decode, encode, levelSuggestion, load, merge, save, sessionsAtLevel, setLevel, shouldLighten, type LogEntry, type Progress, type Session } from "./progress";
@@ -10,6 +10,9 @@ const readinessOptions: { value: Readiness; title: string; detail: string }[] = 
   { value: "yellow", title: "A bit off", detail: "Sore, tired or heavy legs" },
   { value: "red", title: "Something hurts", detail: "Sharp pain, swelling or limping" },
 ];
+
+/** True when opened from a Home Screen icon. Older iPhones only support the second check. */
+const isInstalled = () => Boolean(window.matchMedia?.("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone);
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
@@ -97,6 +100,9 @@ export function WorkoutOfTheDay() {
   const [saved, setSaved] = useState(true);
   const [shareNote, setShareNote] = useState("");
   const [shareLink, setShareLink] = useState("");
+  const [pasted, setPasted] = useState("");
+  const [pasteError, setPasteError] = useState(false);
+  const [installed] = useState(isInstalled);
   const deckRef = useRef<HTMLDivElement>(null);
 
   const code = new URLSearchParams(location.search).get("resume");
@@ -180,7 +186,14 @@ export function WorkoutOfTheDay() {
     catch { setShareNote("Copy this link and open it on your other device."); setShareLink(url); }
   };
 
-  const nav = <nav className="wod-nav"><Link to="/">All helpers</Link>{!saved && <span role="alert">This browser isn't saving your progress</span>}</nav>;
+  const openPasted = (e: FormEvent) => {
+    e.preventDefault();
+    const found = /[?&]resume=([\w-]+)/.exec(pasted)?.[1];
+    setPasteError(!found);
+    if (found) { setPasted(""); navigate(`/workout?resume=${found}`); }
+  };
+
+  const nav = installed && saved ? null : <nav className="wod-nav">{!installed && <a href={import.meta.env.BASE_URL}>All helpers</a>}{!saved && <span role="alert">This browser isn't saving your progress</span>}</nav>;
 
   if (code) {
     const close = () => navigate("/workout", { replace: true });
@@ -235,6 +248,14 @@ export function WorkoutOfTheDay() {
       <button className="wod-secondary" onClick={share}>Continue on another device</button>
       <p role="status">{shareNote}</p>
       {shareLink && <input className="wod-link" readOnly value={shareLink} aria-label="Progress link" onFocus={(e) => e.target.select()} />}
+      <details><summary>Paste a progress link</summary>
+        <form className="wod-paste" onSubmit={openPasted}>
+          <p>A Home Screen app keeps its own progress. To bring yours over, make a link in Safari, copy it, and paste it here.</p>
+          <input className="wod-link" value={pasted} onChange={(e) => { setPasted(e.target.value); setPasteError(false); }} aria-label="Paste progress link" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
+          {pasteError && <p role="alert">That isn't a progress link. Copy the whole link and try again.</p>}
+          <button className="wod-secondary">Use this link</button>
+        </form>
+      </details>
     </section>
   );
 

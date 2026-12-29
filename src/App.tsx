@@ -1,7 +1,10 @@
-import { Link, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, Route, Routes, useLocation } from "react-router-dom";
 import { ListeningGame } from "./game/ListeningGame";
 import { MathAdventures } from "./math/MathAdventures";
-import { WorkoutOfTheDay } from "./workout/WorkoutOfTheDay";
+import "./workout/workout.css";
+
+const workoutPage = `${import.meta.env.BASE_URL}workout/`;
 
 function BookIcon() {
   return (
@@ -63,7 +66,7 @@ function HomePage() {
 
           <Link to="/math-adventures" className="app-card math-app-card"><div className="app-card-icon"><MathIcon /></div><div className="app-card-copy"><span className="subject-tag">Math</span><h3>Math Adventures</h3><p>Practice addition, subtraction, money, and clocks with friendly hints along the way.</p><span className="card-action">Start practicing <span aria-hidden="true">→</span></span></div><span className="character-stamp math-stamp" aria-hidden="true">+</span></Link>
 
-          <Link to="/workout" className="app-card workout-app-card">
+          <a href={workoutPage} className="app-card workout-app-card">
             <div className="app-card-icon"><WorkoutIcon /></div>
             <div className="app-card-copy">
               <span className="subject-tag">For grown-ups</span>
@@ -72,7 +75,7 @@ function HomePage() {
               <span className="card-action">See today’s workout <span aria-hidden="true">→</span></span>
             </div>
             <span className="character-stamp workout-stamp" aria-hidden="true">11</span>
-          </Link>
+          </a>
         </div>
       </section>
 
@@ -81,13 +84,20 @@ function HomePage() {
   );
 }
 
+/** Keeps older bookmarks and progress links working. */
+function WorkoutRedirect() {
+  const { search } = useLocation();
+  useEffect(() => { window.location.replace(`${workoutPage}#/workout${search}`); }, [search]);
+  return null;
+}
+
 export default function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/chinese-listening" element={<ListeningGame />} />
       <Route path="/math-adventures" element={<MathAdventures />} />
-      <Route path="/workout" element={<WorkoutOfTheDay />} />
+      <Route path="/workout" element={<WorkoutRedirect />} />
       <Route path="*" element={<HomePage />} />
     </Routes>
   );
