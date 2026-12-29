@@ -135,4 +135,20 @@ describe("WorkoutOfTheDay", () => {
     await user.click(screen.getByRole("button", { name: "Add this progress" }));
     expect(screen.getByRole("button", { name: "Resume workout" })).toBeInTheDocument();
   });
+
+  it("accepts a pasted progress link, for the Home Screen app", async () => {
+    const user = userEvent.setup();
+    const other = withSessions(done(MON, { completedAt: undefined, log: [{ id: "run-warmup", result: "done" }] }));
+    open();
+    await user.click(screen.getByText("Paste a progress link"));
+    const field = screen.getByRole("textbox", { name: "Paste progress link" });
+    await user.type(field, "hello");
+    await user.click(screen.getByRole("button", { name: "Use this link" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("isn't a progress link");
+    await user.clear(field);
+    await user.type(field, `https://example.com/workout/#/workout?resume=${encode(other, MON)}`);
+    await user.click(screen.getByRole("button", { name: "Use this link" }));
+    await user.click(screen.getByRole("button", { name: "Add this progress" }));
+    expect(screen.getByRole("button", { name: "Resume workout" })).toBeInTheDocument();
+  });
 });

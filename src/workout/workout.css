@@ -2,10 +2,11 @@
   --pitch: #1d6b47; --pitch-deep: #14513a; --chalk: #f3faf4; --grass: #dcecdf;
   --ref-green: #2c9a5b; --ref-yellow: #f5c32c; --ref-red: #d5402f;
   min-height: 100vh; min-height: 100dvh;
-  padding: 0 max(18px, calc((100vw - 520px) / 2)) 48px;
+  padding: env(safe-area-inset-top) max(18px, calc((100vw - 520px) / 2)) max(48px, env(safe-area-inset-bottom));
   color: var(--ink);
   background: repeating-linear-gradient(var(--pitch) 0 72px, #20734c 72px 144px);
 }
+html:has(.wod), body:has(.wod) { background: #1d6b47; }
 .wod p { line-height: 1.5; }
 .wod button { font: inherit; cursor: pointer; }
 .wod button:disabled { cursor: not-allowed; }
@@ -74,7 +75,9 @@
 .wod-levels { display: grid; gap: 8px; }
 .wod-levels button { text-align: left; padding: 11px 14px; border: 2px solid var(--grass); border-radius: 12px; background: white; color: var(--ink); }
 .wod-levels button[aria-pressed="true"] { border-color: var(--pitch); background: var(--grass); }
-.wod-link { width: 100%; padding: 12px; border: 1px solid var(--muted); border-radius: 10px; }
+.wod-paste { display: grid; gap: 10px; }
+.wod-paste p { margin: 0; }
+.wod-link { width: 100%; font-size: 1rem; padding: 12px; border: 1px solid var(--muted); border-radius: 10px; }
 
 /* The deck */
 .wod-play { display: flex; flex-direction: column; padding-bottom: 0; overflow-x: clip; }

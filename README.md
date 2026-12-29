@@ -31,6 +31,14 @@ Exercises, video links, levels and tips live in [`src/workout/plan.ts`](src/work
 
 Progress is stored in the browser. “Continue on another device” creates a link that carries recent progress in the part of the URL after `#`, which browsers don’t send to the web host. It is a one-time copy, not automatic syncing.
 
+## Put the workout on an iPhone Home Screen
+
+The workout is an installable web app (PWA) at `/workout/`. It needs to be hosted over HTTPS. In Safari, open `/workout/`, tap Share, then **Add to Home Screen**. After the first online launch it also works offline, apart from the YouTube videos.
+
+iPhones store Home Screen app data separately from Safari. To bring existing progress over, use “Continue on another device” in Safari, copy the link, and paste it under “Paste a progress link” in the installed app.
+
+The icon, name and offline support live in [`public/workout/`](public/workout). Offline support only runs in production builds, so test it with `npm run build && npx vite preview`.
+
 ## Commands
 
 ```bash
